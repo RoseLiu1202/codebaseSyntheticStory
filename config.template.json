@@ -1,0 +1,103 @@
+{
+  "narrative_generation": {
+    "confidence_threshold": 0.5,
+    "min_function_lines": 3,
+    "compression_level": "medium",
+    "include_original_message": true
+  },
+  
+  "component_detection": {
+    "use_folder_structure": true,
+    "similarity_threshold": 0.3,
+    "custom_mappings": {
+      "api/": "API Layer",
+      "models/": "Data Models",
+      "views/": "User Interface",
+      "controllers/": "Business Logic",
+      "utils/": "Utilities",
+      "tests/": "Testing",
+      "config/": "Configuration",
+      "services/": "Services",
+      "middleware/": "Middleware",
+      "routes/": "Routing"
+    }
+  },
+  
+  "function_extraction": {
+    "supported_extensions": [".py", ".js", ".ts", ".jsx", ".tsx", ".java", ".cpp", ".c", ".cs", ".go", ".rs"],
+    "min_function_name_length": 2,
+    "exclude_patterns": ["test_*", "_test", "*_test"],
+    "max_body_lines": 50
+  },
+  
+  "motivation_patterns": {
+    "bug_fix_keywords": ["fix", "bug", "issue", "error", "crash", "problem"],
+    "feature_keywords": ["add", "new", "implement", "create", "feature"],
+    "refactor_keywords": ["refactor", "restructure", "reorganize", "cleanup", "improve"],
+    "test_keywords": ["test", "spec", "coverage"],
+    "docs_keywords": ["doc", "comment", "readme", "documentation"],
+    "security_keywords": ["security", "auth", "vulnerability", "cve"],
+    "performance_keywords": ["performance", "optimize", "speed", "cache"]
+  },
+  
+  "story_generation": {
+    "chapter_window_size": 10,
+    "min_commits_per_chapter": 3,
+    "theme_detection_threshold": 3,
+    "max_chapters": 50
+  },
+  
+  "visualization": {
+    "default_commits_shown": 50,
+    "enable_search": true,
+    "enable_filtering": true,
+    "enable_function_modal": true,
+    "color_scheme": {
+      "primary": "#667eea",
+      "secondary": "#764ba2",
+      "success": "#28a745",
+      "warning": "#ffc107",
+      "danger": "#dc3545",
+      "info": "#17a2b8"
+    }
+  },
+  
+  "performance": {
+    "max_commits_default": null,
+    "cache_file_contents": true,
+    "parallel_processing": false,
+    "max_diff_size_bytes": 1048576
+  },
+  
+  "output": {
+    "default_narratives_file": "narratives.json",
+    "default_visualization_file": "visualization.html",
+    "default_chapters_file": "story_outline.json",
+    "include_diffs": false,
+    "pretty_print": true
+  },
+  
+  "filtering": {
+    "exclude_paths": [
+      "node_modules/",
+      "vendor/",
+      "build/",
+      "dist/",
+      ".git/",
+      "__pycache__/",
+      "*.min.js",
+      "*.map"
+    ],
+    "include_extensions_only": [],
+    "min_file_size_bytes": 0,
+    "max_file_size_bytes": 1048576
+  },
+  
+  "experimental": {
+    "use_llm_enhancement": false,
+    "llm_provider": "anthropic",
+    "llm_model": "claude-sonnet-4-20250514",
+    "enable_cross_repo_analysis": false,
+    "generate_dependency_graph": false
+  }
+}
